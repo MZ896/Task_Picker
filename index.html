@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claw Quest Task Picker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=claw-redesign-5">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel" aria-label="Claw machine task picker">
+      <div class="marquee">
+        <span>Claw Quest</span>
+        <span class="marquee-light"></span>
+        <span>Task Picker</span>
+      </div>
+
+      <div class="machine">
+        <div class="score-strip">
+          <div>
+            <span class="score-label">Credits</span>
+            <strong id="task-count">0</strong>
+          </div>
+          <div>
+            <span class="score-label">Daily Streak</span>
+            <strong id="streak-count">0 days</strong>
+          </div>
+          <div>
+            <span class="score-label">Last Prize</span>
+            <strong id="last-prize">None</strong>
+          </div>
+        </div>
+
+        <div class="playfield" id="playfield" tabindex="0" aria-label="Use left and right arrow keys to move the claw, spacebar to grab a task">
+          <div class="rail"></div>
+          <div class="claw-rig" id="claw-rig">
+            <div class="cable" id="cable"></div>
+            <div class="claw" id="claw">
+              <div class="claw-collar"></div>
+              <div class="claw-housing">
+                <span class="housing-shine"></span>
+              </div>
+              <div class="claw-arm claw-arm-left">
+                <span class="arm-joint"></span>
+                <span class="arm-bar"></span>
+                <span class="claw-hook"></span>
+              </div>
+              <div class="claw-arm claw-arm-right">
+                <span class="arm-joint"></span>
+                <span class="arm-bar"></span>
+                <span class="claw-hook"></span>
+              </div>
+            </div>
+          </div>
+          <div class="prize-pit" id="prize-pit" aria-hidden="true"></div>
+          <div class="screen-flash" id="screen-flash"></div>
+        </div>
+
+        <div class="collection-bay" id="collection-bay">
+          <div class="chute-reveal" id="chute-reveal" aria-live="polite">
+            <span>Prize waiting</span>
+            <strong>Catch a mystery task.</strong>
+          </div>
+          <div class="prize-chute">
+            <span class="chute-label">Prize Chute</span>
+            <div class="chute-opening" id="chute-target"></div>
+            <div class="chute-tray">Collect</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="control-btn" id="move-left" type="button" aria-label="Move claw left">&lt;</button>
+          <button class="control-btn grab-btn" id="grab-task" type="button">Grab</button>
+          <button class="control-btn" id="move-right" type="button" aria-label="Move claw right">&gt;</button>
+        </div>
+      </div>
+
+      <div class="picked-card" id="picked-card" aria-live="polite">
+        <span class="picked-kicker">Awaiting grab</span>
+        <strong>Add tasks, then drop the claw.</strong>
+      </div>
+    </section>
+
+    <aside class="task-panel" aria-label="Task list">
+      <div class="panel-heading">
+        <p>Load the machine</p>
+        <h1>Turn chores into prizes.</h1>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <label for="task-input">New task</label>
+        <div class="input-row">
+          <input id="task-input" name="task" type="text" maxlength="80" placeholder="Finish math homework" autocomplete="off" required>
+          <button type="submit">Add</button>
+        </div>
+      </form>
+
+      <section class="skin-locker" aria-labelledby="skin-locker-title">
+        <div class="locker-heading">
+          <div>
+            <p>Streak rewards</p>
+            <h2 id="skin-locker-title">Claw Locker</h2>
+          </div>
+          <span id="next-reward">Next: 3 days</span>
+        </div>
+        <div class="skin-grid" id="skin-grid"></div>
+      </section>
+
+      <div class="task-list-wrap">
+        <div class="list-header">
+          <h2>Task Queue</h2>
+          <button id="clear-done" type="button">Clear Done</button>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js?v=claw-redesign-5"></script>
+</body>
+</html>
